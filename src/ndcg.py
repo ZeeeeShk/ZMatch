@@ -1,4 +1,3 @@
-"""The one definition of relevance, shared by all evaluation scripts."""
 import numpy as np
 
 from preprocessing import movies, genre_sets, keyword_sets
