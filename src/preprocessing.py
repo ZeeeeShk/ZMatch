@@ -59,3 +59,12 @@ movies = movies[
 #print(movies.head)
 
 #print(movies.columns)
+
+def extract_name_set(value):
+    try:
+        return {item["name"] for item in json.loads(value)}
+    except (TypeError, ValueError, KeyError):
+        return set()
+
+genre_sets = df2.set_index("id")["genres"].apply(extract_name_set)
+keyword_sets = df2.set_index("id")["keywords"].apply(extract_name_set)
